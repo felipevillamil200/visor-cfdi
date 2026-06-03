@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xmlns:aerolineas="http://www.sat.gob.mx/aerolineas" Version="4.0" Serie="F" Folio="1001" Fecha="2026-05-05T11:03:26" FormaPago="04" SubTotal="17551.34" Moneda="MXN" Total="20149.00" MetodoPago="PUE">
+  <cfdi:Emisor Rfc="AME880912I89" Nombre="AEROVIAS DE MEXICO" />
+  <cfdi:Receptor Rfc="MCA231215JA4" Nombre="MCI CAPACITACIONES" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto Cantidad="1" Descripcion="TRANSPORTACION AEREA" ValorUnitario="16235.34" Importe="16235.34">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="16235.34" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="2597.66" />
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto Cantidad="1" Descripcion="TUA" ValorUnitario="1287.00" Importe="1287.00" />
+    <cfdi:Concepto Cantidad="1" Descripcion="YRI" ValorUnitario="29.00" Importe="29.00" />
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="2597.66" />
+  <cfdi:Complemento>
+    <aerolineas:Aerolineas TUA="1287.00" Version="1.0">
+      <aerolineas:OtrosCargos TotalCargos="29.00" />
+    </aerolineas:Aerolineas>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="890F036A-CE9B-596F-A073-B4C48E3B01E6" />
+  </cfdi:Complemento>
+  <cfdi:Addenda>
+    <customized>
+      <PNR>WQIQXA</PNR>
+      <AdditionalInformation>
+        <PassengerName>PARRA HERNANDEZ/CINTHYA MARIS</PassengerName>
+        <Comment>|| RUTA: MEX-VER-MEX / FECHA DE VUELO: 2026-06-03,2026-06-06 / BOLETO PREVIO:</Comment>
+      </AdditionalInformation>
+    </customized>
+  </cfdi:Addenda>
+</cfdi:Comprobante>
+

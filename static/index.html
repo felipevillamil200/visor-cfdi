@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Visor automatico de XML CFDI</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Visor automatico de XML CFDI</h1>
+        <p>Convierte archivos XML o ZIP de facturas CFDI en una tabla clara para revision administrativa.</p>
+      </div>
+      <div class="top-actions">
+        <a class="button secondary" href="/api/export.csv">Exportar CSV</a>
+        <button class="button secondary" id="clearBtn" type="button">Limpiar</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="upload-panel">
+        <form id="uploadForm">
+          <label class="dropzone" for="fileInput">
+            <span class="drop-title">Subir XML o ZIP</span>
+            <span class="drop-copy">Seleccione uno o varios XML, o un ZIP con varios XML.</span>
+            <input id="fileInput" name="files" type="file" accept=".xml,.zip" multiple />
+          </label>
+          <button class="button primary" type="submit">Procesar archivos</button>
+        </form>
+        <div class="status" id="statusBox">Sin archivos cargados.</div>
+      </section>
+
+      <section class="filters">
+        <label>
+          Buscar
+          <input id="searchInput" type="search" placeholder="Texto, UUID, RFC, PNR..." />
+        </label>
+        <label>
+          Emisor
+          <select id="issuerFilter">
+            <option value="">Todos</option>
+          </select>
+        </label>
+        <label>
+          Receptor
+          <select id="receiverFilter">
+            <option value="">Todos</option>
+          </select>
+        </label>
+        <label>
+          Fecha
+          <input id="dateFilter" type="date" />
+        </label>
+      </section>
+
+      <section class="table-section">
+        <div class="section-heading">
+          <h2>Facturas procesadas</h2>
+          <span id="countBadge">0 registros</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Emisor</th>
+                <th>RFC emisor</th>
+                <th>Receptor</th>
+                <th>Folio</th>
+                <th>UUID</th>
+                <th>Total</th>
+                <th>Moneda</th>
+                <th>Pasajero</th>
+                <th>PNR</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="documentsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="errors-section" id="errorsSection" hidden>
+        <div class="section-heading">
+          <h2>Archivos con error</h2>
+          <span id="errorCountBadge">0 errores</span>
+        </div>
+        <ul id="errorsList"></ul>
+      </section>
+    </main>
+
+    <dialog id="detailDialog">
+      <div class="dialog-header">
+        <div>
+          <h2 id="detailTitle">Detalle CFDI</h2>
+          <p id="detailSubtitle"></p>
+        </div>
+        <button class="icon-button" id="closeDialogBtn" type="button" aria-label="Cerrar">x</button>
+      </div>
+      <div id="detailContent"></div>
+      <div class="dialog-actions">
+        <button class="button secondary" id="printBtn" type="button">Imprimir</button>
+        <a class="button primary" id="pdfBtn" href="#">Descargar PDF</a>
+      </div>
+    </dialog>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
