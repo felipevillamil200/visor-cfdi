@@ -1,0 +1,5 @@
+fastapi==0.121.1
+uvicorn[standard]==0.38.0
+python-multipart==0.0.20
+reportlab==4.4.7
+

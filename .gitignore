@@ -1,0 +1,22 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+uvicorn.err.log
+uvicorn.out.log
+
+# Archivos de SO
+.DS_Store
+Thumbs.db
+
+# Archivos temporales o de prueba subidos por el usuario que no deberían ir a prod
+data/examples/*.zip
+*.xml
+*.pdf
+# (si quieres conservar el ejemplo base, comenta o ajusta la regla de *.xml)
+!data/examples/cfdi_aerolinea_ejemplo.xml
